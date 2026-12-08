@@ -1,0 +1,47 @@
+@startuml "Lab1_include_diagram"
+
+title Схема #include-ієрархії файлів проєкту
+
+left to right direction
+skinparam componentStyle rectangle
+
+package "Source Files" {
+    component "Lab1.cpp" as Lab1Cpp
+    component "module1.cpp" as Module1Cpp
+    component "module2.cpp" as Module2Cpp
+}
+
+package "Project Headers" {
+    component "Lab1.h" as Lab1H
+    component "module1.h" as Module1H
+    component "module2.h" as Module2H
+    component "framework.h" as Framework
+    component "resource1.h" as Resource1
+    component "resource2.h" as Resource2
+}
+
+package "C++ Standard Library" {
+    component "<string>" as String
+    component "<iterator>" as Iterator
+}
+
+Lab1Cpp --> String : include
+Lab1Cpp --> Framework : include
+Lab1Cpp --> Lab1H : include
+Lab1Cpp --> Module1H : include
+Lab1Cpp --> Module2H : include
+
+Module1Cpp --> String : include
+Module1Cpp --> Iterator : include
+Module1Cpp --> Module1H : include
+
+Module2Cpp --> Module2H : include
+
+Module1H --> Framework : include
+Module1H --> Resource1 : include
+
+Module2H --> String : include
+Module2H --> Framework : include
+Module2H --> Resource2 : include
+
+@enduml
