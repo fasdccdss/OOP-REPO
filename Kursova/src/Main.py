@@ -2,15 +2,20 @@
 import time
 from vpython import *
 from RenderWindow import *
+from Buttons import createAllButtons
 
 def buildRenderer():
+    canvas(width=600, height=300, background=color.black)
     sphere(radius=1, color=color.green)
-    import Buttons
 
     while True:
         time.sleep(1)
 
 if __name__ == "__main__":
-    # створення вікна, яке містить наш рендер
+    # створення qt вікна, яке містить наш рендер
     window = RenderWindowClass()
     window.createWindow(startVPythonFunc = buildRenderer)
+    # додавання кнопок
+    createAllButtons(window)
+
+# оновлення розміру вікна рендеру в залежності від розміру батківського вікна
