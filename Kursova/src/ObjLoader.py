@@ -6,7 +6,7 @@ def LoadOBJ():
     convertOBJ(obj_path)
 
 def convertOBJ(obj_path: str):
-     
+    dfsfd = 1
 
 def GetOBJpath():
     file_path, _ = QFileDialog.getOpenFileName(
@@ -17,6 +17,6 @@ def GetOBJpath():
     )
 
     if not file_path:
-        return None  # User cancelled
+        return None
 
     return file_path
