@@ -8,10 +8,10 @@ class VPythonRenderer(ABC):
         pass
 
     def start_vpython(self):
-        import vpython as vp
+        import vpython
 
         # Create the scene defined by the subclass
-        self.create_scene(vp)
+        self.create_scene(vpython)
 
         # Keep the VPython process alive
         while True:

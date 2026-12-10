@@ -8,19 +8,6 @@ from urllib.request import urlopen
 os.environ["VPYTHON_HTTP_PORT"] = "8765"
 os.environ["VPYTHON_NO_LAUNCH_BROWSER"] = "1"
 
-
-# run the VPython server in a separate process
-def start_vpython():
-    import vpython
-
-    # VPython code
-    sphere1 = vpython.sphere(radius=1, color=vpython.color.green)
-
-    # Keep the server process alive
-    while True:
-        time.sleep(1)
-
-
 # wait until VPython's local HTTP server is available
 def wait_for_vpython_server(process):
     deadline = time.monotonic() + 30
@@ -42,41 +29,40 @@ def wait_for_vpython_server(process):
 
     raise TimeoutError("VPython server did not start on port 8765.")
 
-class RenderWindow():
-    
-if __name__ == "__main__":
-    from PySide6.QtWidgets import QApplication, QMainWindow
-    from PySide6.QtWebEngineWidgets import QWebEngineView
-    from PySide6.QtCore import *
+from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtCore import *
 
-    # Create the Qt application
-    app = QApplication(sys.argv)
+class RenderWindowClass():
+    def createWindow(self, startVPythonFunc):
+        # Create the Qt application
+        app = QApplication(sys.argv)
 
-    # Start VPython separately
-    vpython_process = Process(target=start_vpython, daemon=True)
-    vpython_process.start()
+        # Start VPython separately
+        vpython_process = Process(target=startVPythonFunc, daemon=True)
+        vpython_process.start()
 
-    try:
-        # Wait until VPython's HTTP server is ready
-        wait_for_vpython_server(vpython_process)
+        try:
+            # Wait until VPython's HTTP server is ready
+            wait_for_vpython_server(vpython_process)
 
-        # Create the window containing the 3D renderer
-        window = QMainWindow()
-        window.setWindowTitle("3D Renderer")
+            # Create the window containing the 3D renderer
+            window = QMainWindow()
+            window.setWindowTitle("3D Renderer")
 
-        view = QWebEngineView()
-        window.setCentralWidget(view)
+            view = QWebEngineView()
+            window.setCentralWidget(view)
 
-        window.resize(1000, 700)
-        window.show()
+            window.resize(1000, 700)
+            window.show()
 
-        # Load VPython's local renderer inside Qt
-        view.setUrl(QUrl("http://127.0.0.1:8765"))
+            # Load VPython's local renderer inside Qt
+            view.setUrl(QUrl("http://127.0.0.1:8765"))
 
-        sys.exit(app.exec())
+            sys.exit(app.exec())
 
-    finally:
-        # Stop the VPython process when the Qt application exits
-        if vpython_process.is_alive():
-            vpython_process.terminate()
-            vpython_process.join(timeout=3)
+        finally:
+            # Stop the VPython process when the Qt application exits
+            if vpython_process.is_alive():
+                vpython_process.terminate()
+                vpython_process.join(timeout=3)

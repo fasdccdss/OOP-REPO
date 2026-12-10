@@ -1,14 +1,14 @@
 from vpython import *
 from PySide6.QtWidgets import *
 
-def LoadOBJ():
-    obj_path = GetOBJpath()
+def loadOBJ():
+    obj_path = getOBJpath()
     convertOBJ(obj_path)
 
 def convertOBJ(obj_path: str):
     dfsfd = 1
 
-def GetOBJpath():
+def getOBJpath():
     file_path, _ = QFileDialog.getOpenFileName(
         None,
         "Select an OBJ file",
