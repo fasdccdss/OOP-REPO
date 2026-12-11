@@ -34,19 +34,21 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtCore import *
 
 class RenderWindowClass():
-    def createWindow(self, startVPythonFunc):
+    VPythonProcess = None
+
+    def initWindow(self, startVPythonFunc):
         # Create the Qt application
         app = QApplication(sys.argv)
 
         # Start VPython separately
-        vpython_process = Process(target=startVPythonFunc, daemon=True)
-        vpython_process.start()
+        VPythonProcess = Process(target=startVPythonFunc, daemon=True)
+        VPythonProcess.start()
 
         try:
             # Wait until VPython's HTTP server is ready
-            wait_for_vpython_server(vpython_process)
+            wait_for_vpython_server(VPythonProcess)
 
-            # Create the window containing the 3D renderer
+            # Create the window containing the vpython 3D renderer
             window = QMainWindow()
             window.setWindowTitle("3D Renderer")
 
@@ -59,10 +61,20 @@ class RenderWindowClass():
             # Load VPython's local renderer inside Qt
             view.setUrl(QUrl("http://127.0.0.1:8765"))
 
-            sys.exit(app.exec())
+            return window, app;
+        except Exception:
+            self.stopVPython()
+            raise
 
+    def startApp(self, app):
+        try:
+            sys.exit(app.exec())
         finally:
-            # Stop the VPython process when the Qt application exits
-            if vpython_process.is_alive():
-                vpython_process.terminate()
-                vpython_process.join(timeout=3)
+            self.stopVPython()
+
+
+    def stopVPython(self):
+        # Stop the VPython process when the Qt application exits
+        if VPythonProcess.is_alive() and VPythonProcess != None:
+            VPythonProcess.terminate()
+            VPythonProcess.join(timeout=3)

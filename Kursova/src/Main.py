@@ -13,9 +13,11 @@ def buildRenderer():
 
 if __name__ == "__main__":
     # створення qt вікна, яке містить наш рендер
-    window = RenderWindowClass()
-    window.createWindow(startVPythonFunc = buildRenderer)
+    windowClass = RenderWindowClass()
+    window, app = windowClass.initWindow(startVPythonFunc = buildRenderer)
     # додавання кнопок
     createAllButtons(window)
+
+    windowClass.startApp(app)
 
 # оновлення розміру вікна рендеру в залежності від розміру батківського вікна
