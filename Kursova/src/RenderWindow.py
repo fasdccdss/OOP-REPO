@@ -39,10 +39,15 @@ class RenderWindowClass(QMainWindow):
     vPythonProcess = None
     # полотно рендеру
     vPythonCanvas: canvas
+    # qt app
+    app: QApplication
     # функція зміни розміру полотна рендера, яка буде встановлена при ініціалізації класу
     # resizeFunction: function
 
     def __init__(self, _canvas: canvas):
+        # створення q application
+        self.app = QApplication(sys.argv)
+        # вбудований ініт
         super().__init__()
 
         self.setWindowTitle("3D Renderer")
@@ -93,7 +98,7 @@ class RenderWindowClass(QMainWindow):
 
     def initWindow(self, startVPythonFunc):
         # Create the Qt application
-        app = QApplication(sys.argv)
+        # app = QApplication(sys.argv)
 
         # Start VPython separately
         self.VPythonProcess = Process(target=startVPythonFunc, daemon=True)
@@ -103,31 +108,29 @@ class RenderWindowClass(QMainWindow):
             # Wait until VPython's HTTP server is ready
             wait_for_vpython_server(self.VPythonProcess)
 
-            # створення класса вікна рендеру
-            window = RenderWindowClass()
             # встановлення посилання на локальну сторінку браузеру у якому буде йти відображення
-            window.view.setUrl(QUrl("http://127.0.0.1:8765"))
+            self.view.setUrl(QUrl("http://127.0.0.1:8765"))
 
-            window.resize(1000, 700)
-            window.show()
+            self.resize(1000, 700)
+            self.show()
 
             # Load VPython's local renderer inside Qt
             # window.view.setUrl(QUrl("http://127.0.0.1:8765"))
 
-            return window, app;
+            return self;
         except Exception:
             self.stopVPython()
             raise
 
-    def startApp(self, app):
+    def startApp(self):
         try:
-            sys.exit(app.exec())
+            sys.exit(self.app.exec())
         finally:
             self.stopVPython()
 
 
     def stopVPython(self):
         # Stop the VPython process when the Qt application exits
-        if VPythonProcess.is_alive() and VPythonProcess != None:
-            VPythonProcess.terminate()
-            VPythonProcess.join(timeout=3)
+        if self.VPythonProcess.is_alive() and self.VPythonProcess != None:
+            self.VPythonProcess.terminate()
+            self.VPythonProcess.join(timeout=3)
