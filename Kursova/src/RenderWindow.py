@@ -3,6 +3,7 @@ import os
 import time
 from multiprocessing import Process
 from urllib.request import urlopen
+from vpython import canvas
 
 # configure vpython before importing it
 os.environ["VPYTHON_HTTP_PORT"] = "8765"
@@ -33,33 +34,85 @@ from PySide6.QtWidgets import QApplication, QMainWindow
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtCore import *
 
-class RenderWindowClass():
-    VPythonProcess = None
+class RenderWindowClass(QMainWindow):
+    # процес рендеру
+    vPythonProcess = None
+    # полотно рендеру
+    vPythonCanvas: canvas
+    # функція зміни розміру полотна рендера, яка буде встановлена при ініціалізації класу
+    # resizeFunction: function
+
+    def __init__(self, _canvas: canvas):
+        super().__init__()
+
+        self.setWindowTitle("3D Renderer")
+
+        self.view = QWebEngineView()
+        self.setCentralWidget(self.view)
+
+        self.vPythonCanvas = _canvas
+        # self.resizeFunction = _resizeFunction
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+
+        # self.resizeCanvas(self.resizeFunction)
+        
+        width = event.size().width()
+        height = event.size().height()
+
+        self.resizeCanvasWithWindow(width, height, 100, 100)
+
+    def resizeCanvasWithWindow(self, windowHeight: float, windowWidth: float,
+                            canvasHeightPercent: int, canvasWidthPercent: int):
+        if canvasHeightPercent > 100:
+            canvasHeightPercent = 100
+            raise ValueError("Процентне відношення висоти полотна повинно бути менше за 100")
+        if canvasWidthPercent > 100:
+            canvasWidthPercent = 100
+            raise ValueError("Процентне відношення ширини полотна повинно бути менше за 100")
+
+        if canvasHeightPercent < 1:
+            canvasHeightPercent = 1
+            raise ValueError("Процентне відношення висоти полотна повинно бути більше за 1")
+        if canvasWidthPercent < 1:
+            canvasHeightPercent = 1
+            raise ValueError("Процентне відношення ширини полотна повинно бути більше за 1")
+        
+        canvasHeightMultiplier = canvasHeightPercent * 0.01
+        canvasWidthMultiplier = canvasWidthPercent * 0.01
+
+        newCanvasHeight = windowHeight * canvasHeightMultiplier
+        newCanvasWidth = windowWidth * canvasWidthMultiplier
+
+        canvas.height = newCanvasHeight
+        canvas.width = newCanvasWidth
+    
+    def resizeCanvas(resizeFunction):
+        resizeFunction()
 
     def initWindow(self, startVPythonFunc):
         # Create the Qt application
         app = QApplication(sys.argv)
 
         # Start VPython separately
-        VPythonProcess = Process(target=startVPythonFunc, daemon=True)
-        VPythonProcess.start()
+        self.VPythonProcess = Process(target=startVPythonFunc, daemon=True)
+        self.VPythonProcess.start()
 
         try:
             # Wait until VPython's HTTP server is ready
-            wait_for_vpython_server(VPythonProcess)
+            wait_for_vpython_server(self.VPythonProcess)
 
-            # Create the window containing the vpython 3D renderer
-            window = QMainWindow()
-            window.setWindowTitle("3D Renderer")
-
-            view = QWebEngineView()
-            window.setCentralWidget(view)
+            # створення класса вікна рендеру
+            window = RenderWindowClass()
+            # встановлення посилання на локальну сторінку браузеру у якому буде йти відображення
+            window.view.setUrl(QUrl("http://127.0.0.1:8765"))
 
             window.resize(1000, 700)
             window.show()
 
             # Load VPython's local renderer inside Qt
-            view.setUrl(QUrl("http://127.0.0.1:8765"))
+            # window.view.setUrl(QUrl("http://127.0.0.1:8765"))
 
             return window, app;
         except Exception:

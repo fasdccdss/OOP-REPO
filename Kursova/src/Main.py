@@ -4,8 +4,10 @@ from vpython import *
 from RenderWindow import *
 from Buttons import createAllButtons
 
+vPythonCanvas: canvas = None
+
 def buildRenderer():
-    canvas(width=600, height=300, background=color.black)
+    vPythonCanvas = canvas(width=600, height=300, background=color.black)
     sphere(radius=1, color=color.green)
 
     while True:
@@ -13,7 +15,7 @@ def buildRenderer():
 
 if __name__ == "__main__":
     # створення qt вікна, яке містить наш рендер
-    windowClass = RenderWindowClass()
+    windowClass = RenderWindowClass(_canvas = vPythonCanvas)
     window, app = windowClass.initWindow(startVPythonFunc = buildRenderer)
     # додавання кнопок
     createAllButtons(window)
