@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>D:\Coding\Libraries\GLFW\glfw-3.5.1.bin.WIN64\include;D:\Coding\Libraries\GLAD\glad\include;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\include;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\include\QtCore;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\include\QtGui;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\include\QtWidgets;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\include\QtOpenGL;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\include\QtOpenGLWidgets;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>D:\Coding\Libraries\GLFW\glfw-3.5.1.bin.WIN64\lib-vc2022;D:\Coding\API\QT\QT-MSVC\6.12.1\msvc2022_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glfw3.lib;opengl32.lib;gdi32.lib;shell32.lib;Qt6OpenGLWidgetsd.lib;Qt6Widgetsd.lib;Qt6OpenGLd.lib;Qt6Guid.lib;Qt6Cored.lib;Qt6OpenGLWidgets.lib;Qt6Widgets.lib;Qt6OpenGL.lib;Qt6Gui.lib;Qt6Core.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup />
+</Project>
