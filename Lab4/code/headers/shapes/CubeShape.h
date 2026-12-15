@@ -1,7 +1,7 @@
 #pragma once
 #include "shape.h"
 
-class CubeShape : public Shape
+class CubeShape : public RectShape, public LineShape
 {
 public:
     CubeShape();
@@ -10,8 +10,8 @@ public:
 
 CubeShape::CubeShape()
 {
-    style.outlineColor = (1, 1, 1);
-    style.fillColor = RGB(244, 244, 244);
+    style.outlineColor = (0, 0, 0);
+    style.fillColor = RGB(255, 255, 255);
 }
 
 void CubeShape::Show(HDC hdc)
@@ -34,8 +34,8 @@ void CubeShape::Show(HDC hdc)
     HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, hBrush);
 
     // дистанція, від якої рахуються розміри куба
-    float distanceX = abs(endPoint.x - startPoint.x);
-    float distanceY = abs(endPoint.y - startPoint.y);
+    long distanceX = abs(endPoint.x - startPoint.x);
+    long distanceY = abs(endPoint.y - startPoint.y);
 
     // фіксуємо виміри куба
     bool fixedCoords = true;
@@ -72,15 +72,48 @@ void CubeShape::Show(HDC hdc)
         endPoint.y = startPoint.y - distanceY;
     }
 
+    LongVector2 oldStart = startPoint;
+    LongVector2 oldEnd = endPoint;
+
     // лицевий прямокутник
-    Rectangle(hdc, startPoint.x, startPoint.y - distanceY * 0.75,
-        startPoint.x + distanceX * 0.75, startPoint.y);
+    LongVector2 frontRectStart = { startPoint.x, startPoint.y - distanceY * 0.75 };
+    LongVector2 frontRectEnd = { startPoint.x + distanceX * 0.75, startPoint.y };
+
+    startPoint = frontRectStart;
+    endPoint = frontRectEnd;
+    RectShape::Show(hdc);
 
     // задній прямокутник
-    Rectangle(hdc, endPoint.x - distanceX * 0.75, endPoint.y,
-        endPoint.x, endPoint.y + distanceY * 0.75);
+    LongVector2 backRectStart = { oldEnd .x - distanceX * 0.75, oldEnd.y };
+    LongVector2 backRectEnd = { oldEnd.x, oldEnd.y + distanceY * 0.75 };
+
+    startPoint = backRectStart;
+    endPoint = backRectEnd;
+
+    RectShape::Show(hdc);
 
     // лінії з'єднання //
+    startPoint = { oldStart.x, oldStart.y };
+    endPoint = { (long)(oldEnd.x - distanceX * 0.75), (long)(oldEnd.y + distanceY * 0.75) };
+
+    LineShape::Show(hdc);
+
+    startPoint = { oldStart.x, (long)(oldStart.y - distanceY * 0.75) };
+    endPoint = { (long)(oldEnd.x - distanceX * 0.75), oldEnd.y };
+
+    LineShape::Show(hdc);
+
+    startPoint = { (long)(oldStart.x + distanceX * 0.75), oldStart.y };
+    endPoint = { oldEnd.x, (long)(oldEnd.y + distanceY * 0.75) };
+
+    LineShape::Show(hdc);
+
+    startPoint = { (long)(oldStart.x + distanceX * 0.75), (long)(oldStart.y - distanceY * 0.75) };
+    endPoint = { oldEnd.x, oldEnd.y };
+
+    LineShape::Show(hdc);
+
+    /*
     // ліва нижня
     MoveToEx(hdc, startPoint.x, startPoint.y, NULL);
     LineTo(hdc, endPoint.x - distanceX * 0.75, endPoint.y + distanceY * 0.75);
@@ -93,6 +126,10 @@ void CubeShape::Show(HDC hdc)
     // права верхня
     MoveToEx(hdc, startPoint.x + distanceX * 0.75, startPoint.y - distanceY * 0.75, NULL);
     LineTo(hdc, endPoint.x, endPoint.y);
+    */
+
+    startPoint = oldStart;
+    endPoint = oldEnd;
 
     SelectObject(hdc, hOldPen);
     DeleteObject(hPen);

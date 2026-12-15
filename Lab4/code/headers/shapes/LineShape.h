@@ -1,7 +1,7 @@
 #pragma once
 #include "shape.h"
 
-class LineShape : public Shape
+class LineShape : public virtual Shape
 {
 public:
     LineShape();

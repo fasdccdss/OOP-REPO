@@ -19,4 +19,6 @@ public:
 	virtual void OnLBdown(HWND) = 0;
 	virtual void OnLBup(HWND) = 0;
 	virtual void OnMouseMove(HWND) = 0;
+
+	std::wstring GetEditorName() { return editorName; }
 };

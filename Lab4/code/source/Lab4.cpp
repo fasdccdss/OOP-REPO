@@ -257,28 +257,28 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         {
             PointEditor* pointEditor =
                 new PointEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Крапка");
-            shapeObjectsEditor.SelectEditor(pointEditor);
+            shapeObjectsEditor.SelectEditor(hWnd, pointEditor);
         }
             break;
         case IDM_LINE:
         {
             LineEditor* lineEditor =
                 new LineEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Лінія");
-            shapeObjectsEditor.SelectEditor(lineEditor);
+            shapeObjectsEditor.SelectEditor(hWnd, lineEditor);
         }
             break;
         case IDM_RECT:
         {
             RectEditor* rectEditor =
                 new RectEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Прямокутник");
-            shapeObjectsEditor.SelectEditor(rectEditor);
+            shapeObjectsEditor.SelectEditor(hWnd, rectEditor);
         }
             break;
         case IDM_ELLIPSE:
         {
             EllipseEditor* ellipseEditor =
                 new EllipseEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Еліпс");
-            shapeObjectsEditor.SelectEditor(ellipseEditor);
+            shapeObjectsEditor.SelectEditor(hWnd, ellipseEditor);
         }
             break;
         // "гантеля"
@@ -286,15 +286,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         {
             EllipseLineEditor* ellipseLineEditor =
                 new EllipseLineEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Гантеля");
-            shapeObjectsEditor.SelectEditor(ellipseLineEditor);
+            shapeObjectsEditor.SelectEditor(hWnd, ellipseLineEditor);
         }
         break;
         // куб
         case 32783:
         {
             CubeEditor* cubeEditor =
-                new CubeEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Гантеля");
-            shapeObjectsEditor.SelectEditor(cubeEditor);
+                new CubeEditor(shapeObjectsEditor.pcshape, shapeObjectsEditor.shapeArraySize, L"Куб");
+            shapeObjectsEditor.SelectEditor(hWnd, cubeEditor);
         }
         break;
         case IDM_ABOUT:

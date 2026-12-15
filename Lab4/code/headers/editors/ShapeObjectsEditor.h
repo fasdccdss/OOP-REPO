@@ -13,11 +13,12 @@ public:
 	ShapeObjectsEditor(void);
 	~ShapeObjectsEditor();
 
-	void SelectEditor(Editor* editor)
+	void SelectEditor(HWND hWnd, Editor* editor)
 	{
 		if (pCurrentEditor) delete pCurrentEditor;
 
 		pCurrentEditor = editor;
+		SetWindowText(hWnd, pCurrentEditor->GetEditorName().c_str());
 	};
 
 	void OnLmbDown(HWND hWnd)

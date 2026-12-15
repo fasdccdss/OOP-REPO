@@ -1,7 +1,7 @@
 #pragma once
 #include "shape.h"
 
-class EllipseLineShape : public Shape
+class EllipseLineShape : public LineShape, public EllipseShape
 {
 public:
     EllipseLineShape();
@@ -36,6 +36,30 @@ void EllipseLineShape::Show(HDC hdc)
     float ellipseRadius = 9;
 
     // ë³í³ÿ
+    LineShape::Show(hdc);
+
+    LongVector2 oldStart = startPoint;
+    LongVector2 oldEnd = endPoint;
+
+    endPoint = startPoint;
+    startPoint.x -= ellipseRadius;
+    startPoint.y -= ellipseRadius;
+    endPoint.x += ellipseRadius;
+    endPoint.y += ellipseRadius;
+    EllipseShape::Show(hdc);
+
+    startPoint = oldEnd;
+    endPoint = oldEnd;
+    startPoint.x -= ellipseRadius;
+    startPoint.y -= ellipseRadius;
+    endPoint.x += ellipseRadius;
+    endPoint.y += ellipseRadius;
+    EllipseShape::Show(hdc);
+
+
+    endPoint = oldEnd;
+    startPoint = oldStart;
+    /*
     MoveToEx(hdc, startPoint.x, startPoint.y, NULL);
     LineTo(hdc, endPoint.x, endPoint.y);
 
@@ -45,8 +69,7 @@ void EllipseLineShape::Show(HDC hdc)
     // åë³ïñ ó ê³íö³
     Ellipse(hdc, endPoint.x - ellipseRadius, endPoint.y - ellipseRadius,
         endPoint.x + ellipseRadius, endPoint.y + ellipseRadius);
-
-
+    */
 
     SelectObject(hdc, hOldPen);
     DeleteObject(hPen);

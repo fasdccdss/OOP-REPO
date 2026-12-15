@@ -1,7 +1,7 @@
 #pragma once
 #include "shape.h"
 
-class RectShape : public Shape
+class RectShape : public virtual Shape
 {
 public:
     RectShape();
@@ -29,7 +29,8 @@ void RectShape::Show(HDC hdc)
     else
     {
         hPen = CreatePen(PS_SOLID, style.penWidth, style.outlineColor);
-        hBrush = CreateSolidBrush(style.fillColor);
+        hBrush = (HBRUSH)GetStockObject(HOLLOW_BRUSH);
+        // hBrush = CreateSolidBrush(style.fillColor);
     }
 
     HPEN hOldPen = (HPEN)SelectObject(hdc, hPen);
